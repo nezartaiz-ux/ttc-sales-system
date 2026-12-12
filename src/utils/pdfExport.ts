@@ -2,6 +2,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import mfLogo from '@/assets/mf-logo.png';
 import tehamaLogo from '@/assets/tehama-logo.png';
+import { COMPANY_BRANCH_ADDRESS } from '@/lib/companyBranch';
 
 // Helper function to format currency with commas
 const formatCurrency = (amount: number): string => {
@@ -14,7 +15,7 @@ const formatCurrency = (amount: number): string => {
 // Company information
 const COMPANY_INFO = {
   name: "Tehama Trading Company",
-  address: "Sana'a Regional Office",
+  address: COMPANY_BRANCH_ADDRESS,
   footer: {
     postBox: "Post Box: 73",
     location: "Sana'a, Yemen",

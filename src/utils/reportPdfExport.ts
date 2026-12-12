@@ -1,11 +1,12 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import tehamaLogo from '@/assets/tehama-logo.png';
+import { COMPANY_BRANCH_ADDRESS } from '@/lib/companyBranch';
 
 // Company information
 const COMPANY_INFO = {
   name: "Tehama Trading Company",
-  address: "Sana'a Regional Office",
+  address: COMPANY_BRANCH_ADDRESS,
   footer: {
     postBox: "Post Box: 73",
     location: "Sana'a, Yemen",

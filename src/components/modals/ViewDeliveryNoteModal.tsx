@@ -4,6 +4,7 @@ import { FileDown, Printer, Pencil, X } from "lucide-react";
 import { format } from "date-fns";
 import { generateDeliveryNotePDF, printDeliveryNote } from "@/utils/deliveryNotePdf";
 import tehamaLogo from "@/assets/tehama-logo.png";
+import { COMPANY_BRANCH_ADDRESS } from "@/lib/companyBranch";
 
 interface ViewDeliveryNoteModalProps {
   open: boolean;
@@ -14,7 +15,7 @@ interface ViewDeliveryNoteModalProps {
 
 const COMPANY_INFO = {
   name: "Tehama Trading Company",
-  address: "Sana'a Regional Office",
+  address: COMPANY_BRANCH_ADDRESS,
   footer: {
     postBox: "Post Box: 73",
     location: "Sana'a, Yemen",
@@ -113,7 +114,7 @@ export const ViewDeliveryNoteModal = ({ open, onOpenChange, deliveryNote, onEdit
           <div className="flex justify-between items-start border-b-2 border-gray-800 pb-3 mb-4">
             <div>
               <h3 className="font-bold text-base m-0">{COMPANY_INFO.name}</h3>
-              <p className="text-xs text-gray-600 m-0">{COMPANY_INFO.address}</p>
+              <p className="text-xs text-gray-600 m-0 whitespace-pre-line">{COMPANY_INFO.address}</p>
             </div>
             <img src={tehamaLogo} alt="Logo" className="w-28 h-auto" />
           </div>
