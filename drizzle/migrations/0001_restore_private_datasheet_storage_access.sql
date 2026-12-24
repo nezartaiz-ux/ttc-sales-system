@@ -1,0 +1,3 @@
+CREATE POLICY "Authenticated staff can read datasheet files" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'datasheets');
+CREATE POLICY "Datasheet managers can upload files" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'datasheets' AND (public.has_role(auth.uid(), 'admin'::public.user_role) OR public.has_role(auth.uid(), 'inventory_staff'::public.user_role)));
+CREATE POLICY "Datasheet managers can delete files" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'datasheets' AND (public.has_role(auth.uid(), 'admin'::public.user_role) OR public.has_role(auth.uid(), 'inventory_staff'::public.user_role)));

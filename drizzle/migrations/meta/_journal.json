@@ -8,6 +8,13 @@
       "when": 1797108526830,
       "tag": "0000_add_document_terms_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798088022989,
+      "tag": "0001_restore_private_datasheet_storage_access",
+      "breakpoints": true
     }
   ]
 }
