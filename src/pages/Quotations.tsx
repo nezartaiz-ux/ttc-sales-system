@@ -14,12 +14,14 @@ import { useUserCategories } from "@/hooks/useUserCategories";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { generateQuotationPDF, printQuotation } from "@/utils/pdfExport";
+import { QuotationCatalogsModal } from "@/components/modals/QuotationCatalogsModal";
 
 const Quotations = () => {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [selectedQuotation, setSelectedQuotation] = useState<any>(null);
+  const [catalogQuotation, setCatalogQuotation] = useState<any>(null);
   const [quotations, setQuotations] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -305,6 +307,9 @@ const Quotations = () => {
                             <Button size="sm" variant="outline" onClick={() => handlePrint(quotation)}>
                               <Printer className="h-4 w-4" />
                             </Button>
+                            <Button size="sm" variant="outline" onClick={() => setCatalogQuotation(quotation)}>
+                              Download Catalogs
+                            </Button>
                             <Button 
                               size="sm" 
                               variant="outline" 
@@ -330,6 +335,7 @@ const Quotations = () => {
         onOpenChange={setIsCreateModalOpen}
         onSuccess={fetchQuotations}
       />
+      <QuotationCatalogsModal quotation={catalogQuotation} onClose={() => setCatalogQuotation(null)} />
       <ViewQuotationModal
         open={isViewModalOpen}
         onOpenChange={setIsViewModalOpen}
