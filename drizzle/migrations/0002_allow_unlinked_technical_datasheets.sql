@@ -1,0 +1,1 @@
+ALTER TABLE public.technical_datasheets ALTER COLUMN inventory_item_id DROP NOT NULL;

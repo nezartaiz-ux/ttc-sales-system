@@ -15,6 +15,13 @@
       "when": 1798088022989,
       "tag": "0001_restore_private_datasheet_storage_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798088071622,
+      "tag": "0002_allow_unlinked_technical_datasheets",
+      "breakpoints": true
     }
   ]
 }

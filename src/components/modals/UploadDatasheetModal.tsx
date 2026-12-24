@@ -95,7 +95,14 @@ export const UploadDatasheetModal = ({ open, onOpenChange }: UploadDatasheetModa
           uploaded_by: user.id,
         });
 
-      if (dbError) throw dbError;
+      if (dbError) {
+        // Do not leave an orphaned PDF when its catalog record cannot be saved.
+        const { error: cleanupError } = await supabase.storage
+          .from('datasheets')
+          .remove([fileName]);
+        if (cleanupError) console.error('Failed to remove unsaved datasheet:', cleanupError);
+        throw dbError;
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['technical-datasheets'] });

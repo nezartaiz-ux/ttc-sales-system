@@ -869,7 +869,7 @@ export type Database = {
           file_path: string
           file_size: number | null
           id: string
-          inventory_item_id: string
+          inventory_item_id: string | null
           mime_type: string | null
           uploaded_by: string
         }
@@ -880,7 +880,7 @@ export type Database = {
           file_path: string
           file_size?: number | null
           id?: string
-          inventory_item_id: string
+          inventory_item_id?: string | null
           mime_type?: string | null
           uploaded_by: string
         }
@@ -890,7 +890,7 @@ export type Database = {
           file_path?: string
           file_size?: number | null
           id?: string
-          inventory_item_id?: string
+          inventory_item_id?: string | null
           mime_type?: string | null
           uploaded_by?: string
         }
